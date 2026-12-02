@@ -44,6 +44,7 @@ import { createAmesWindow } from './ameswindow.js';
 import { createDnD5eDice } from './dnd5edice.js';
 import { createZourceGit } from './zourcegit.js';
 import { createSculptures3D } from './sculptures3d.js';
+import { createPolyhedraLife } from './polyhedraLife.js';
 
 const SAVER_FACTORIES = {
   glmatrix: createGLMatrix,
@@ -79,7 +80,8 @@ const SAVER_FACTORIES = {
   ameswindow: createAmesWindow,
   dnd5edice: createDnD5eDice,
   zourcegit: createZourceGit,
-  sculptures3d: createSculptures3D
+  sculptures3d: createSculptures3D,
+  polyhedralife: createPolyhedraLife
 };
 
 export function hasNativeSaver(saverId) {

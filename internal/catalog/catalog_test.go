@@ -48,6 +48,9 @@ func TestBuiltinScreensaversCatalog(t *testing.T) {
 	if !seen["classicmates"] {
 		t.Errorf("expected classicmates (Classic Checkmates) in builtin catalog")
 	}
+	if !seen["polyhedralife"] {
+		t.Errorf("expected polyhedralife (Platonic Life 3D) in builtin catalog")
+	}
 }
 
 func TestSafeForWorkFilter(t *testing.T) {
