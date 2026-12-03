@@ -7,8 +7,9 @@ MANDIR := $(PREFIX)/share/man/man1
 SYSTEMDUSERDIR := $(PREFIX)/lib/systemd/user
 NOCTALIADIR := $(HOME)/.config/noctalia/plugins/wscreensavers
 PLUGINSRCDIR := $(PREFIX)/share/wscreensavers/noctalia-plugins/wscreensavers
+GRYPE_BIN := $(shell command -v grype 2> /dev/null || echo "$$HOME/.local/bin/grype")
 
-.PHONY: all frontend build test coverage pkg pacman pacman-install aur deb rpm appimage flatpak snap slackbuild slackware install-noctalia release run daemon saver lock wallpaper clean install
+.PHONY: all frontend build test coverage scan grype pkg pacman pacman-install aur deb rpm appimage flatpak snap slackbuild slackware install-noctalia release run daemon saver lock wallpaper clean install
 
 all: build
 
@@ -27,6 +28,17 @@ coverage: test
 	@echo "==> HTML backend coverage written to coverage/backend.html"
 	@echo "==> LCOV frontend coverage written to coverage/frontend/lcov.info"
 	@echo "==> Combined summary written to coverage/summary.json"
+
+grype: scan
+
+scan:
+	@if [ ! -x "$(GRYPE_BIN)" ]; then \
+		echo "grype not found. Installing grype to $$HOME/.local/bin..."; \
+		mkdir -p "$$HOME/.local/bin"; \
+		curl -sSfL https://get.anchore.io/grype | sh -s -- -b "$$HOME/.local/bin"; \
+	fi
+	@echo "Scanning project for CVEs with Grype..."
+	@$(GRYPE_BIN) dir:. --sort-by severity
 
 pacman: test
 	@echo "==> Building Arch Linux pacman package..."
