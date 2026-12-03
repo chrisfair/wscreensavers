@@ -39,6 +39,8 @@ scan:
 	fi
 	@echo "Scanning project for CVEs with Grype..."
 	@$(GRYPE_BIN) dir:. --sort-by severity
+	@echo "Auditing frontend production dependencies..."
+	@cd frontend && npm audit --omit=dev
 
 pacman: test
 	@echo "==> Building Arch Linux pacman package..."
