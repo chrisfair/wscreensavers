@@ -19,7 +19,7 @@ makedepends=('go' 'nodejs' 'npm' 'pkgconf')
 provides=('wscreensavers')
 conflicts=('wscreensavers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chrisfair/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('94cd33d82395d6305a2b97f70f71be3ca108132c97d54262db24913a2667a3d0')
+sha256sums=('169cb02cd322629bf878242efae6a8cad5b407dc4fb52acbff45dd2c61258766')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
