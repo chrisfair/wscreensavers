@@ -922,10 +922,34 @@ func BuiltinSavers() []models.Screensaver {
 				{ID: "showPlaque", Label: "Show Museum Location & Provenance Plaque", Type: models.ParamBoolean, Default: true},
 			},
 		},
+		{
+			ID:          "antfarm",
+			Name:        "Classic Ant Farm",
+			Category:    "Math & Automata",
+			Source:      models.SourceNative,
+			Author:      "Christopher Patrick Fair (2026)",
+			Year:        "2026",
+			AccentColor: "#28a35c",
+			Tags:        []string{"Ant Farm", "Colony", "Simulation", "Retro", "Nostalgia", "Sand", "Automata"},
+			Description: "Retro tabletop glass-and-plastic ant farm habitat where worker ants excavate branching tunnels and underground chambers, haul sand grains up to build surface mounds, forage crumbs into a pantry, and tend the queen's brood chamber.",
+			Installed:   true,
+			Params: []models.SaverParam{
+				{ID: "habitatTheme", Label: "Habitat Style", Type: models.ParamSelect, Default: "classic_green", Options: []models.SelectOption{
+					{Label: "Classic 1956 Green (Barn & Windmill)", Value: "classic_green"},
+					{Label: "Desert Sandstone (Saguaro & Mesa)", Value: "amber_sand"},
+					{Label: "Space Nutrient Gel (Glowing Blue)", Value: "midnight_gel"},
+					{Label: "Woodland Oak (Forest Topsoil)", Value: "woodland_oak"},
+				}},
+				{ID: "colonySize", Label: "Colony Size", Type: models.ParamRange, Default: 42.0, Min: 18.0, Max: 80.0, Step: 2.0, LowLabel: "Small", HighLabel: "Bustling"},
+				{ID: "digSpeed", Label: "Activity & Digging Speed", Type: models.ParamRange, Default: 1.0, Min: 0.4, Max: 2.5, Step: 0.1, LowLabel: "Calm", HighLabel: "Frantic"},
+				{ID: "showFarmhouse", Label: "Show Surface Farmhouse & Scenery", Type: models.ParamBoolean, Default: true},
+				{ID: "showHud", Label: "Show Colony Telemetry HUD", Type: models.ParamBoolean, Default: true},
+			},
+		},
 	}
 }
 
-// BuiltinScreensavers returns all 33 built-in native screensavers with normalized Engine, PreviewGrad, and Option IDs.
+// BuiltinScreensavers returns all 35 built-in native screensavers with normalized Engine, PreviewGrad, and Option IDs.
 func BuiltinScreensavers() []models.Screensaver {
 	list := BuiltinSavers()
 	for i := range list {

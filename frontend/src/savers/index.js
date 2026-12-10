@@ -45,6 +45,7 @@ import { createDnD5eDice } from './dnd5edice.js';
 import { createZourceGit } from './zourcegit.js';
 import { createSculptures3D } from './sculptures3d.js';
 import { createPolyhedraLife } from './polyhedraLife.js';
+import { createAntFarm } from './antFarm.js';
 
 const SAVER_FACTORIES = {
   glmatrix: createGLMatrix,
@@ -81,7 +82,8 @@ const SAVER_FACTORIES = {
   dnd5edice: createDnD5eDice,
   zourcegit: createZourceGit,
   sculptures3d: createSculptures3D,
-  polyhedralife: createPolyhedraLife
+  polyhedralife: createPolyhedraLife,
+  antfarm: createAntFarm
 };
 
 export function hasNativeSaver(saverId) {

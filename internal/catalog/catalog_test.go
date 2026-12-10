@@ -51,6 +51,9 @@ func TestBuiltinScreensaversCatalog(t *testing.T) {
 	if !seen["polyhedralife"] {
 		t.Errorf("expected polyhedralife (Platonic Life 3D) in builtin catalog")
 	}
+	if !seen["antfarm"] {
+		t.Errorf("expected antfarm (Classic Ant Farm) in builtin catalog")
+	}
 }
 
 func TestSafeForWorkFilter(t *testing.T) {

@@ -69,10 +69,10 @@ sed -i "s/^version: .*/version: '${NEW_VER}'/" packaging/snap/snapcraft.yaml
 sed -i "s/\"wscreensavers [0-9.]*\"/\"wscreensavers ${NEW_VER}\"/" wscreensavers.1
 
 # 10. Application version strings (reported by --version and the UI)
-sed -i "s/const Version = \"${CURRENT_VER}\"/const Version = \"${NEW_VER}\"/" internal/version/version.go
-sed -i "s/version: \"${CURRENT_VER}\"/version: \"${NEW_VER}\"/" build/config.yml
-sed -i "s/ref('${CURRENT_VER}')/ref('${NEW_VER}')/" frontend/src/App.vue
-sed -i "s/version: '${CURRENT_VER}'/version: '${NEW_VER}'/" frontend/src/__tests__/app.test.js
+sed -i -E "s/const Version = \"[0-9]+\.[0-9]+\.[0-9]+\"/const Version = \"${NEW_VER}\"/" internal/version/version.go
+sed -i -E "s/version: \"[0-9]+\.[0-9]+\.[0-9]+\"/version: \"${NEW_VER}\"/" build/config.yml
+sed -i -E "s/ref\('[0-9]+\.[0-9]+\.[0-9]+'\)/ref('${NEW_VER}')/" frontend/src/App.vue
+sed -i -E "s/version: '[0-9]+\.[0-9]+\.[0-9]+'/version: '${NEW_VER}'/" frontend/src/__tests__/app.test.js
 
 echo "==> All packaging manifests, man page, and app version strings updated to v${NEW_VER}"
 
