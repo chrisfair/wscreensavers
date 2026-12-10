@@ -14,7 +14,7 @@
       {
         packages.default = pkgs.stdenv.mkDerivation {
           pname = "wscreensavers";
-          version = "1.2.0";
+          version = "1.2.1";
           src = ./.;
 
           nativeBuildInputs = with pkgs; [
