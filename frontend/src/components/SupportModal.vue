@@ -130,7 +130,8 @@
             </svg>
           </button>
           <p class="merchant-note">
-            <em>Billing will indicate <strong>bughouse-online.com</strong> (Bughouse Online), the author's primary website &amp; unified business account for open-source development.</em>
+            <em>Billing will indicate <strong>bughouse-online.com</strong> (Bughouse Online), the author's primary website &amp; unified business account for open-source development.</em><br />
+            <em>Need help or have a question? Email <a href="mailto:support@bughouse-online.com" style="color: #93c5fd;">support@bughouse-online.com</a>.</em>
           </p>
         </div>
 
@@ -282,7 +283,9 @@ async function handleOpenStripe() {
     emit('updated', true);
   } catch {
     if (typeof window !== 'undefined' && status.value.stripeUrl) {
-      window.open(status.value.stripeUrl, '_blank', 'noopener,noreferrer');
+      const base = status.value.stripeUrl;
+      const sep = base.includes('?') ? '&' : '?';
+      window.open(`${base}${sep}client_reference_id=wscreensavers_${effectiveAmount.value}usd`, '_blank', 'noopener,noreferrer');
     }
   }
 }

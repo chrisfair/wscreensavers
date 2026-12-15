@@ -77,11 +77,13 @@ All features are unlocked for everyone. If you find the project useful and want 
 
 | Level | Link | Type | Notes |
 | :--- | :---: | :---: | :--- |
-| **Pawn** | [**$1**](https://buy.stripe.com/14A7sEgae18A5Mi3P2efC00) | One-time | Coffee contribution |
-| **Knight** | [**$5**](https://buy.stripe.com/cNidR2e262cEeiOdpCefC01) | One-time | Community supporter |
-| **Rook** | [**$10**](https://buy.stripe.com/bJe3cogae5oQdeKgBOefC02) | One-time | Supporter pass |
-| **Queen** | [**$35**](https://buy.stripe.com/aFa7sE2joeZqdeK99mefC03) | One-time | Project sponsor |
-| **King** | [**$350**](https://buy.stripe.com/6oUbIUf6a04w3Ea71eefC05) | One-time | Hardware & development patron |
+| **Pawn** | [**$1**](https://buy.stripe.com/14A7sEgae18A5Mi3P2efC00?client_reference_id=wscreensavers_1usd) | One-time | Coffee contribution |
+| **Knight** | [**$5**](https://buy.stripe.com/cNidR2e262cEeiOdpCefC01?client_reference_id=wscreensavers_5usd) | One-time | Community supporter |
+| **Rook** | [**$10**](https://buy.stripe.com/bJe3cogae5oQdeKgBOefC02?client_reference_id=wscreensavers_10usd) | One-time | Supporter pass |
+| **Queen** | [**$35**](https://buy.stripe.com/aFa7sE2joeZqdeK99mefC03?client_reference_id=wscreensavers_35usd) | One-time | Project sponsor |
+| **King** | [**$350**](https://buy.stripe.com/6oUbIUf6a04w3Ea71eefC05?client_reference_id=wscreensavers_350usd) | One-time | Hardware & development patron |
+
+Need help or have a question? Email **support@bughouse-online.com** or open an issue on GitHub.
 
 ### Disabling the Support Reminder
 
