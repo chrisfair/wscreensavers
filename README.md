@@ -83,7 +83,7 @@ All features are unlocked for everyone. If you find the project useful and want 
 | **Queen** | [**$35**](https://buy.stripe.com/aFa7sE2joeZqdeK99mefC03?client_reference_id=wscreensavers_35usd) | One-time | Project sponsor |
 | **King** | [**$350**](https://buy.stripe.com/6oUbIUf6a04w3Ea71eefC05?client_reference_id=wscreensavers_350usd) | One-time | Hardware & development patron |
 
-Need help or have a question? Email **support@bughouse-online.com** or open an issue on GitHub.
+Need help or have a question? Email **fair-computing-support@googlegroups.com** or open an issue on GitHub.
 
 ### Disabling the Support Reminder
 
