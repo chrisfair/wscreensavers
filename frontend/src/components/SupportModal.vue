@@ -131,7 +131,7 @@
           </button>
           <p class="merchant-note">
             <em>Billing will indicate <strong>bughouse-online.com</strong> (Bughouse Online), the author's primary website &amp; unified business account for open-source development.</em><br />
-            <em>Need help or have a question? Email <a href="mailto:fair-computing-support@googlegroups.com" style="color: #93c5fd;">fair-computing-support@googlegroups.com</a>.</em>
+            <em>Need help or have a question? Email <a href="mailto:support@bughouse-online.com" style="color: #93c5fd;">support@bughouse-online.com</a>.</em>
           </p>
         </div>
 
