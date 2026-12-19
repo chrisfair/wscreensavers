@@ -44,7 +44,7 @@ echo "==> Bumping version to ${NEW_VER} across all package manifests..."
 sed -i "s/^pkgver=.*/pkgver=${NEW_VER}/" PKGBUILD
 
 # 2. flake.nix
-sed -i "s/version = \"${CURRENT_VER}\";/version = \"${NEW_VER}\";/" flake.nix
+sed -i -E "s/version = \"[0-9]+\.[0-9]+\.[0-9]+\";/version = \"${NEW_VER}\";/" flake.nix
 
 # 3. packaging/debian/control
 sed -i "s/^Version: .*/Version: ${NEW_VER}/" packaging/debian/control
