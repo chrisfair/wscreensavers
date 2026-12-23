@@ -57,21 +57,45 @@ func TestBuiltinScreensaversCatalog(t *testing.T) {
 }
 
 func TestSafeForWorkFilter(t *testing.T) {
-	if !IsNSFW("handsy") || !IsNSFW("xss_handsy") || !IsNSFW("XSS_WEBCOLLAGE") {
-		t.Fatalf("expected handsy and webcollage to be flagged NSFW")
+	flagged := []string{
+		"handsy", "xss_handsy", "XSS_WEBCOLLAGE",
+		"barcode", "xss_barcode", "glsnake", "xss_glsnake",
+		"xss_bsod", "XSS_BSOD", "xss_sonar", "xss_molecule",
 	}
-	if IsNSFW("glmatrix") || IsNSFW("sculptures3d") {
-		t.Fatalf("expected glmatrix and sculptures3d to be safe for work")
+	for _, id := range flagged {
+		if !IsNSFW(id) {
+			t.Fatalf("expected %s to be flagged NSFW", id)
+		}
 	}
-	if NSFWReason("xss_handsy") == "" {
-		t.Fatalf("expected non-empty reason for xss_handsy")
+	clean := []string{"glmatrix", "sculptures3d", "bsod", "sonar", "molecule"}
+	for _, id := range clean {
+		if IsNSFW(id) {
+			t.Fatalf("expected %s to be safe for work", id)
+		}
+		if reason := NSFWReason(id); reason != "" {
+			t.Fatalf("expected empty NSFWReason for %s, got %q", id, reason)
+		}
 	}
-	ids := FilterSafeForWorkIDs([]string{"glmatrix", "xss_handsy", "xss_webcollage", "flurry"}, true)
-	if len(ids) != 2 || ids[0] != "glmatrix" || ids[1] != "flurry" {
-		t.Fatalf("unexpected filtered IDs: %v", ids)
+	for _, id := range []string{"xss_handsy", "xss_bsod", "xss_barcode", "xss_glsnake", "xss_sonar", "xss_molecule"} {
+		if NSFWReason(id) == "" {
+			t.Fatalf("expected non-empty reason for %s", id)
+		}
 	}
-	raw := FilterSafeForWorkIDs([]string{"glmatrix", "xss_handsy"}, false)
-	if len(raw) != 2 {
+	ids := FilterSafeForWorkIDs(
+		[]string{"glmatrix", "xss_handsy", "xss_webcollage", "xss_bsod", "bsod", "xss_barcode", "xss_glsnake", "xss_sonar", "sonar", "xss_molecule", "molecule", "flurry"},
+		true,
+	)
+	expected := []string{"glmatrix", "bsod", "sonar", "molecule", "flurry"}
+	if len(ids) != len(expected) {
+		t.Fatalf("unexpected filtered IDs: got %v, want %v", ids, expected)
+	}
+	for i := range expected {
+		if ids[i] != expected[i] {
+			t.Fatalf("unexpected filtered IDs: got %v, want %v", ids, expected)
+		}
+	}
+	raw := FilterSafeForWorkIDs([]string{"glmatrix", "xss_handsy", "xss_bsod"}, false)
+	if len(raw) != 3 {
 		t.Fatalf("expected unfiltered IDs when safeForWork=false")
 	}
 	if got := FilterSafeForWorkSavers(nil, true); len(got) != 0 {

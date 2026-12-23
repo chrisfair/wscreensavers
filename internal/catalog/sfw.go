@@ -14,6 +14,17 @@ var nsfwSavers = map[string]string{
 	"vidwhacker": "Displays unmoderated external image and video frames",
 	"noseguy":    "Displays random fortune quotes that may include profanity",
 	"stonerview": "Drug-themed title and visuals",
+	"barcode":    "Displays random barcode labels including explicit/adult words",
+	"glsnake":    "3D Rubik's Snake shapes include anatomically explicit model names",
+}
+
+// nsfwExactSavers matches exact lowercase saver IDs so external XScreenSaver
+// binaries containing explicit strings are filtered without hiding clean
+// native WebGL/Canvas equivalents (e.g. bsod, sonar, molecule).
+var nsfwExactSavers = map[string]string{
+	"xss_bsod":     "XScreenSaver BSOD ransomware screen contains explicit text ('Dick Pix', profanity)",
+	"xss_sonar":    "XScreenSaver Sonar popular-sites list includes pornhub.com",
+	"xss_molecule": "XScreenSaver Molecule includes recreational drug formulas",
 }
 
 func canonicalSaverName(id string) string {
@@ -23,13 +34,21 @@ func canonicalSaverName(id string) string {
 
 // IsNSFW reports whether saverID is flagged as not safe for work.
 func IsNSFW(saverID string) bool {
-	_, flagged := nsfwSavers[canonicalSaverName(saverID)]
+	raw := strings.ToLower(strings.TrimSpace(saverID))
+	if _, flagged := nsfwExactSavers[raw]; flagged {
+		return true
+	}
+	_, flagged := nsfwSavers[canonicalSaverName(raw)]
 	return flagged
 }
 
 // NSFWReason returns the workplace-filter reason for saverID, or "" if safe.
 func NSFWReason(saverID string) string {
-	return nsfwSavers[canonicalSaverName(saverID)]
+	raw := strings.ToLower(strings.TrimSpace(saverID))
+	if reason, flagged := nsfwExactSavers[raw]; flagged {
+		return reason
+	}
+	return nsfwSavers[canonicalSaverName(raw)]
 }
 
 // FilterSafeForWorkSavers removes NSFW savers from list when safeForWork is true.

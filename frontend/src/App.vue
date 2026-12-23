@@ -295,7 +295,7 @@
             type="button"
             style="margin-top: 6px; width: 100%;"
             @click="toggleSafeForWork"
-            title="Hide and exclude rude/NSFW hacks (e.g. handsy, webcollage, vidwhacker, noseguy, stonerview)"
+            title="Hide and exclude rude/NSFW hacks (e.g. handsy, webcollage, vidwhacker, noseguy, stonerview, barcode, glsnake, xss_bsod, xss_sonar, xss_molecule)"
           >
             {{ config.safeForWork ? '✓ Safe for Work: ON' : 'Safe for Work: OFF' }}
           </button>
@@ -484,7 +484,7 @@
               </label>
               <label class="chk">
                 <input type="checkbox" v-model="config.safeForWork" @change="persistSafeForWork" />
-                <span>Safe for Work Mode (Exclude handsy, webcollage, vidwhacker, noseguy &amp; stonerview)</span>
+                <span>Safe for Work Mode (Exclude handsy, webcollage, vidwhacker, noseguy, stonerview, barcode, glsnake, xss_bsod, xss_sonar &amp; xss_molecule)</span>
               </label>
             </div>
           </div>
