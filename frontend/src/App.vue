@@ -718,7 +718,7 @@ const username = ref('user');
 const showSupportModal = ref(false);
 const showAboutModal = ref(false);
 const isSupporter = ref(false);
-const appVersion = ref('1.2.3');
+const appVersion = ref('1.2.4');
 const openMenu = ref(null);
 
 const themeOptions = {

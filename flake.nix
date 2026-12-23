@@ -14,7 +14,7 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
       pkgsFor = system: import nixpkgs { inherit system; };
 
-      version = "1.2.3";
+      version = "1.2.4";
 
       mkFrontend = pkgs:
         pkgs.buildNpmPackage {
